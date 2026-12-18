@@ -75,7 +75,7 @@ function DeepSeekHero() {
       <div className="mx-auto flex max-w-[880px] flex-col items-center text-center">
         <PrefetchLink
           to="/extension"
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-divider bg-shelf px-3.5 py-1.5 type-callout text-secondary transition-colors hover:text-primary"
+          className="mb-4 inline-flex items-center gap-1.5 type-callout text-tertiary transition-colors hover:text-primary"
         >
           <Sparkles size={13} className="text-key" />
           <span>{extReady ? 'Cansic Extension connected · Inspired by BitChord' : 'Inspired by BitChord · Connect extension for full playback'}</span>
@@ -101,7 +101,7 @@ function DeepSeekHero() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={activeMode.placeholder}
               aria-label="Search music"
-              className="w-full bg-transparent text-[16px] leading-[24px] text-primary placeholder:text-tertiary"
+              className="w-full border-0 bg-transparent text-[16px] leading-[24px] text-primary outline-none placeholder:text-tertiary focus:outline-none focus:ring-0"
             />
           </div>
 
