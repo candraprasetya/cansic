@@ -82,13 +82,19 @@ class BotguardService {
     const webPoSignalOutput: WebPoSignalOutput = [];
     const botguardResponse = await this.client.snapshot({ webPoSignalOutput });
     const bridge = getBridge();
-    if (!bridge) throw new Error('BotGuard needs the extension to request an integrity token');
-    const integrityResponse = await bridge.call('yt.fetch', {
+    const requestPayload = {
       url: buildURL('GenerateIT', true),
-      method: 'POST',
+      method: 'POST' as const,
       headers,
       body: JSON.stringify([REQUEST_KEY, botguardResponse]),
-    });
+    };
+    const integrityResponse = bridge
+      ? await bridge.call('yt.fetch', requestPayload)
+      : ((await fetch('/api/yt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(requestPayload),
+        }).then((r) => r.json())) as { status: number; body: string });
     if (integrityResponse.status !== 200) throw new Error(`GenerateIT answered ${integrityResponse.status}`);
     const [integrityToken, ttlSeconds] = JSON.parse(integrityResponse.body) as [string?, number?];
     if (!integrityToken) throw new Error(`No integrity token (interpreter ${challenge.interpreterHash})`);
