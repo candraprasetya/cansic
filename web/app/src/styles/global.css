@@ -402,3 +402,87 @@
     }
   }
 }
+
+@layer components {
+  /* DeepSeek DESIGN.md Hero Sky / Harness Glow + Faint Grid */
+  .deepseek-hero-bg {
+    background-image:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(190, 207, 234, 0.72), transparent 72%),
+      linear-gradient(to right, rgba(30, 35, 44, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 35, 44, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+  }
+
+  .deepseek-prompt-card {
+    background-color: rgba(235, 242, 249, 0.85);
+    border: 2px solid rgba(30, 35, 44, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .deepseek-glass-pill {
+    background-color: #e9eef7;
+    border: 1px solid #c3ccd9;
+    color: #1e232c;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .deepseek-glass-pill:hover {
+    background-color: #dfe7f4;
+  }
+
+  .deepseek-chip {
+    background-color: #ebf2f9;
+    border: 1px solid #bac5d6;
+    color: #1e232c;
+  }
+  .deepseek-chip[data-active='true'] {
+    background-color: #c0d0ee;
+    border-color: rgba(65, 118, 230, 0.3);
+    color: #4176e6;
+  }
+
+  .deepseek-headline {
+    font-family: var(--font-display);
+    color: #152443;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .deepseek-hero-bg {
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(37, 65, 99, 0.65), transparent 72%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .deepseek-prompt-card {
+      background-color: rgba(15, 15, 15, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.35);
+    }
+
+    .deepseek-glass-pill {
+      background-color: #1e293a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .deepseek-glass-pill:hover {
+      background-color: #26354b;
+    }
+
+    .deepseek-chip {
+      background-color: #1d1d1d;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #a3b1c6;
+    }
+    .deepseek-chip[data-active='true'] {
+      background-color: #1e293a;
+      border-color: rgba(65, 118, 230, 0.45);
+      color: #5b8def;
+    }
+
+    .deepseek-headline {
+      color: #ffffff;
+    }
+  }
+}

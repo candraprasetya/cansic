@@ -51,7 +51,7 @@ const LIBRARY: NavItem[] = (Object.keys(LIBRARY_ICONS) as (keyof typeof LIBRARY_
 }));
 
 const item =
-  'group flex h-9 items-center gap-2.5 mb-0.5 px-2.5 py-1 rounded-nav type-body-reduced text-primary transition-colors hover:bg-quinary aria-[current=page]:bg-nav-selected aria-[current=page]:font-medium';
+  'group flex h-9 items-center gap-2.5 mb-0.5 px-3 py-1 rounded-full type-body-reduced text-primary transition-colors hover:bg-quinary aria-[current=page]:bg-nav-selected aria-[current=page]:font-medium';
 const icon = 'inline-grid size-5 flex-none place-items-center text-secondary transition-colors group-hover:text-primary group-aria-[current=page]:text-key';
 const navLabel = 'min-w-0 truncate';
 const sectionHeader = 'mt-5 px-2.5 py-1 type-callout-emphasized text-secondary';
@@ -148,14 +148,14 @@ export function Sidebar() {
     <>
       {/* Below 484px the sidebar is a drawer opened from the top bar's menu button. */}
       <nav
-        className="absolute inset-y-0 left-0 z-(--z-web-chrome) flex w-(--web-navigation-width) flex-col glass-material max-sm:w-[min(300px,82vw)] max-sm:-translate-x-full max-sm:shadow-glass max-sm:transition-transform max-sm:duration-(--duration-panel) max-sm:ease-panel max-sm:data-[open=true]:translate-none"
+        className="absolute inset-y-0 left-0 z-(--z-web-chrome) flex w-(--web-navigation-width) flex-col border-r border-divider bg-page/90 backdrop-blur-md max-sm:w-[min(300px,82vw)] max-sm:-translate-x-full max-sm:shadow-glass max-sm:transition-transform max-sm:duration-(--duration-panel) max-sm:ease-panel max-sm:data-[open=true]:translate-none"
         data-open={drawerOpen}
         aria-label="Main"
       >
         <div className="mt-2 flex h-16 items-center px-5">
-          <PrefetchLink to="/home" className="inline-flex items-center gap-2.5 rounded-[8px] focus-visible:outline-2" aria-label="Cansic, Home" onClick={close}>
+          <PrefetchLink to="/home" className="inline-flex items-center gap-2.5 rounded-full focus-visible:outline-2" aria-label="Cansic, Home" onClick={close}>
             <LogoMark size={24} className="text-key" />
-            <span className="type-[600_18px/22px] tracking-[-0.015em] text-primary">Cansic</span>
+            <span className="font-[Montserrat,DM_Sans,sans-serif] text-[19px] leading-[24px] font-medium tracking-[-0.02em] text-primary">Cansic</span>
           </PrefetchLink>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:none]">
