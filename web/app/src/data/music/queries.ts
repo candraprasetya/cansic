@@ -85,12 +85,14 @@ export const playlistQuery = (id: string) =>
     staleTime: STALE,
   });
 
-/** True once the extension has answered; queries wait on it. */
+/** True once the extension has answered (or fallen back to /api/yt); queries wait on it. */
 export function useYouTubeReady(): { ready: boolean; missing: boolean } {
   const extension = useExtension();
   return {
-    ready: extension.state === 'present' && extension.extension.info.capabilities.includes('yt'),
-    missing: extension.state === 'missing',
+    ready:
+      extension.state === 'missing' ||
+      (extension.state === 'present' && extension.extension.info.capabilities.includes('yt')),
+    missing: false,
   };
 }
 

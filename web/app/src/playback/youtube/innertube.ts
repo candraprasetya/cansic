@@ -112,7 +112,6 @@ async function signedFetch(input: RequestInfo | URL, init?: RequestInit): Promis
   if (!isInnertubeCall(url)) return simpleRequestFetch(input, init);
 
   const bridge = getBridge();
-  if (!bridge) throw new Error('Signed-in requests need the BitChord extension');
   const method = (init?.method ?? request?.method ?? 'GET').toUpperCase() as 'GET' | 'POST';
   const headers: Record<string, string> = {};
   new Headers(init?.headers ?? request?.headers).forEach((value, key) => (headers[key] = value));
@@ -120,11 +119,18 @@ async function signedFetch(input: RequestInfo | URL, init?: RequestInit): Promis
   if (body === undefined && request && method !== 'GET') body = await request.text();
   if (body != null && typeof body !== 'string') body = await new Response(body).text();
 
-  const response = await bridge.call(
-    'yt.fetch',
-    { url: url.toString(), method, headers, ...(typeof body === 'string' && { body }), auth: true },
-    { ...(init?.signal && { signal: init.signal }) },
-  );
+  const response = bridge
+    ? await bridge.call(
+        'yt.fetch',
+        { url: url.toString(), method, headers, ...(typeof body === 'string' && { body }), auth: true },
+        { ...(init?.signal && { signal: init.signal }) },
+      )
+    : await fetch('/api/yt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: url.toString(), method, headers, ...(typeof body === 'string' && { body }) }),
+        ...(init?.signal && { signal: init.signal }),
+      }).then((r) => r.json());
   const payload = response.bodyEncoding === 'base64' ? decodeBase64(response.body) : response.body;
   return new Response(response.status === 204 || response.status === 304 ? null : payload, {
     status: response.status,

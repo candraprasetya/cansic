@@ -1,0 +1,17 @@
+{
+  "name": "Cansic",
+  "short_name": "Cansic",
+  "description": "Studio music player for YouTube Music, Spotify playlists, and synced lyrics.",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#4176e6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
