@@ -290,9 +290,22 @@ export default function SettingsPage() {
               github.com/kushagrasinghx/BitChord
             </a>
           </div>
+          <div className={settingsUi.integrationPlain}>
+            <span className={settingsUi.integrationName}>Cansic Source (GPLv3)</span>
+            <a
+              className="type-callout text-key hover:underline"
+              href="https://github.com/candraprasetya/cansic/tree/candraprasetya"
+              target="_blank"
+              rel="noreferrer"
+            >
+              github.com/candraprasetya/cansic
+            </a>
+          </div>
         </section>
         <p className={settingsUi.footer}>
-          Cansic is open-source software licensed under GPLv3, rebranded and redesigned from BitChord.
+          Cansic is open-source software licensed under GNU GPLv3, rebranded and redesigned from BitChord. Cansic is not affiliated with,
+          endorsed by, or connected to YouTube, Google, Spotify, Apple, or Discord in any way. All trademarks and media belong to their
+          respective owners.
         </p>
       </div>
       {lyrics && (
