@@ -51,7 +51,7 @@ const LIBRARY: NavItem[] = (Object.keys(LIBRARY_ICONS) as (keyof typeof LIBRARY_
 }));
 
 const item =
-  'group flex h-9 items-center gap-2.5 mb-0.5 px-3 py-1 rounded-full type-body-reduced text-primary transition-colors hover:bg-quinary aria-[current=page]:bg-nav-selected aria-[current=page]:font-medium';
+  'group flex h-9 items-center gap-2.5 mb-0.5 px-3 py-1 rounded-pill type-body-reduced text-primary transition-colors hover:bg-quinary aria-[current=page]:bg-nav-selected aria-[current=page]:font-medium';
 const icon = 'inline-grid size-5 flex-none place-items-center text-secondary transition-colors group-hover:text-primary group-aria-[current=page]:text-key';
 const navLabel = 'min-w-0 truncate';
 const sectionHeader = 'mt-5 px-2.5 py-1 type-callout-emphasized text-secondary';
