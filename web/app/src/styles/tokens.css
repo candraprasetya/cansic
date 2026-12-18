@@ -153,7 +153,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     color-scheme: dark;
 
     --pageBG: #0a0a0a;
@@ -214,6 +214,68 @@
     --skeleton-fill: #ffffff12;
     --skeleton-shimmer: #ffffff14;
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --pageBG: #0a0a0a;
+  --pageBG-rgb: 10, 10, 10;
+
+  --systemPrimary: #ffffff;
+  --systemSecondary: #a3b1c6;
+  --systemTertiary: #858585;
+  --systemQuaternary: rgba(255, 255, 255, 0.12);
+  --systemQuinary: rgba(255, 255, 255, 0.06);
+
+  --keyColor: #5b8def;
+  --keyColor-rgb: 91, 141, 239;
+  --keyColor-rollover: #729ff5;
+  --keyColor-pressed: #4176e6;
+  --keyColorBG: #4176e6;
+  --selectionColor: #254163;
+
+  --systemRed: #ff453a;
+  --systemGreen: #32d74b;
+  --systemBlue: #0a84ff;
+  --systemGray: #98989d;
+  --systemGray2: #636366;
+  --systemGray3: #48484a;
+  --systemGray4: #3a3a3c;
+  --systemGray5: #2c2c2e;
+  --systemGray6: #1c1c1e;
+
+  --labelDivider: rgba(255, 255, 255, 0.08);
+  --vibrantDivider: rgba(255, 255, 255, 0.15);
+
+  --glassMaterialBackground: rgba(15, 15, 15, 0.9);
+  --glassMaterialShadowColor: rgba(0, 0, 0, 0.45);
+  --glassMaterialInnerStroke: #ffffff;
+  --glassMaterialInnerStrokeAlpha: 0.1;
+
+  --systemStandardThinMaterialSover: rgba(15, 15, 15, 0.72);
+  --systemStandardThickMaterialSover: rgba(15, 15, 15, 0.92);
+  --systemHeaderMaterialSover: rgba(10, 10, 10, 0.92);
+
+  --navSidebarSelectedState: #1e293a;
+  --tracklistHoverColor: rgba(65, 118, 230, 0.09);
+  --shelfBG: #0f0f0f;
+  --opaqueShelfBG: #0f0f0f;
+  --footerBg: #0a0a0a;
+  --genericJoeColor: #1d1d1d;
+  --searchBarBorderColor: #ffffff26;
+  --segmentedControlBG: #7676803d;
+  --segmentedControlSelectedBG: #636366;
+  --button-pill-color: #000000;
+  --button-pill-background-color: #ffffff;
+  --radiosityShadowColor: #0000004d;
+  --dialogShadowColor: #0000008c;
+
+  --containerInnerStroke: #ffffff;
+  --containerInnerStrokeAlpha: 0.25;
+
+  --skeleton-fill: #ffffff12;
+  --skeleton-shimmer: #ffffff14;
 }
 
 /* Increased contrast: drop the translucency, as Apple's _IC tokens do. */

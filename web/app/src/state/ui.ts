@@ -1,6 +1,21 @@
 import { create } from 'zustand';
 
 export type SidePanel = 'up-next' | 'lyrics' | null;
+export type ThemePreference = 'system' | 'light' | 'dark';
+
+const THEME_KEY = 'cansic:theme';
+
+function readTheme(): ThemePreference {
+  const saved = localStorage.getItem(THEME_KEY);
+  return saved === 'light' || saved === 'dark' ? saved : 'system';
+}
+
+function applyTheme(theme: ThemePreference): void {
+  if (theme === 'system') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
+}
+
+applyTheme(readTheme());
 
 interface UiState {
   /** The right-hand glass panel (report §7); one of Up Next or Lyrics at a time. */
@@ -16,6 +31,9 @@ interface UiState {
   /** The extension install banner, dismissed for this tab only. */
   installBannerDismissed: boolean;
   dismissInstallBanner: () => void;
+  /** Appearance override (system, light, or dark). */
+  theme: ThemePreference;
+  setTheme: (theme: ThemePreference) => void;
 }
 
 const BANNER_KEY = 'bitchord:install-banner-dismissed';
@@ -32,6 +50,13 @@ export const useUi = create<UiState>()((set) => ({
   dismissInstallBanner: () => {
     sessionStorage.setItem(BANNER_KEY, '1');
     set({ installBannerDismissed: true });
+  },
+  theme: readTheme(),
+  setTheme: (theme) => {
+    if (theme === 'system') localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, theme);
+    applyTheme(theme);
+    set({ theme });
   },
 }));
 

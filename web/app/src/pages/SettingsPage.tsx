@@ -1,4 +1,4 @@
-import { ChevronRight, Users } from 'lucide-react';
+import { ChevronRight, Terminal, Users } from 'lucide-react';
 import { lazy, Suspense, useState, type ComponentType, type ReactNode } from 'react';
 import { MdOutlineExtension } from 'react-icons/md';
 import { SiApplemusic, SiDiscord, SiSpotify, SiYoutubemusic } from 'react-icons/si';
@@ -12,6 +12,8 @@ import { useHistorySettings } from '@/playback/historyReporting';
 import { Select } from '@/components/Select';
 import { AUTOMIX_BARS } from '@/playback/automix/choices';
 import { CROSSFADE_CHOICES, usePlayer } from '@/state/player';
+import { useUi, type ThemePreference } from '@/state/ui';
+import { setVideoQuality, useVideo, type VideoQuality } from '@/state/video';
 import { AppleMusicIntegration, AppleMusicToggles, CanvasToggle, DiscordIntegration, LyricSourcesAccess, SpotifyIntegration, Toggle } from './IntegrationSettings';
 import { settingsUi } from './settingsStyles';
 
@@ -66,6 +68,10 @@ export default function SettingsPage() {
   const shareHistory = useHistorySettings((s) => s.share);
   const setShareHistory = useHistorySettings((s) => s.setShare);
   const { setAutoplay, setCrossfade, setAutomix, setAutomixBars, setShowNerdStats } = usePlayer.getState();
+  const theme = useUi((s) => s.theme);
+  const setTheme = useUi((s) => s.setTheme);
+  const videoQuality = useVideo((s) => s.quality);
+  const [confirmReset, setConfirmReset] = useState(false);
   const [lyrics, setLyrics] = useState(false);
   const present = extension.state === 'present';
   const discordText =
@@ -198,6 +204,78 @@ export default function SettingsPage() {
             {present ? <LyricSourcesAccess /> : <span className={settingsUi.value}>Needs the extension</span>}
           </div>
         </section>
+
+        <h2 className={settingsUi.sectionHeader}>Advanced</h2>
+        <section className={settingsUi.group}>
+          <label className={settingsUi.controlRow}>
+            <span>Appearance</span>
+            <Select<ThemePreference>
+              label="Appearance"
+              value={theme}
+              options={[
+                { value: 'system', label: 'System' },
+                { value: 'light', label: 'Light (DeepSeek Sky)' },
+                { value: 'dark', label: 'Dark (Harness)' },
+              ]}
+              onChange={setTheme}
+            />
+          </label>
+          <label className={settingsUi.controlRow}>
+            <span>Default Video Quality</span>
+            <Select<VideoQuality>
+              label="Default Video Quality"
+              value={videoQuality}
+              options={[
+                { value: 'auto', label: 'Auto' },
+                { value: 2160, label: '4K (2160p)' },
+                { value: 1440, label: '2K (1440p)' },
+                { value: 1080, label: '1080p' },
+                { value: 720, label: '720p' },
+                { value: 480, label: '480p' },
+              ]}
+              onChange={setVideoQuality}
+            />
+          </label>
+          <LinkRow
+            to="/debug"
+            icon={<Glyph Icon={Terminal} color="#4176e6" />}
+            title="Diagnostics & Playback Logs"
+            value="Inspect player"
+          />
+          <div className={settingsUi.integrationPlain}>
+            <span className={settingsUi.integrationName}>Reset Local Preferences</span>
+            {confirmReset ? (
+              <div className="flex items-center gap-2">
+                <button
+                  className="rounded-[8px] bg-key-bg px-3 py-1 type-callout-medium text-white hover:opacity-90"
+                  onClick={() => {
+                    localStorage.clear();
+                    sessionStorage.clear();
+                    location.reload();
+                  }}
+                >
+                  Confirm Reset
+                </button>
+                <button
+                  className="rounded-[8px] px-2 py-1 type-callout text-secondary hover:text-primary"
+                  onClick={() => setConfirmReset(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                className="rounded-[8px] border border-divider px-3 py-1 type-callout-medium text-secondary transition-colors hover:text-primary"
+                onClick={() => setConfirmReset(true)}
+              >
+                Reset
+              </button>
+            )}
+          </div>
+        </section>
+        <p className={settingsUi.footer}>
+          Theme override applies immediately. Resetting local preferences clears cached playback settings without signing out of your browser accounts.
+        </p>
 
         <h2 className={settingsUi.sectionHeader}>About Cansic</h2>
         <section className={settingsUi.group}>
