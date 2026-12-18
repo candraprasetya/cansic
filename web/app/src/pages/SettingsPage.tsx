@@ -301,11 +301,16 @@ export default function SettingsPage() {
               github.com/candraprasetya/cansic
             </a>
           </div>
+          <div className={settingsUi.integrationPlain}>
+            <span className={settingsUi.integrationName}>Privacy & User Protection</span>
+            <span className={settingsUi.value}>Local-first · No tracking or data sale</span>
+          </div>
         </section>
         <p className={settingsUi.footer}>
-          Cansic is open-source software licensed under GNU GPLv3, rebranded and redesigned from BitChord. Cansic is not affiliated with,
-          endorsed by, or connected to YouTube, Google, Spotify, Apple, or Discord in any way. All trademarks and media belong to their
-          respective owners.
+          Cansic is open-source software licensed under GNU GPLv3, rebranded and redesigned from BitChord. Your playback preferences stay
+          locally in your browser; when using the browser extension, session tokens never leave your device except to communicate directly
+          with YouTube Music, Spotify, or Discord. Cansic does not collect, track, or sell personal user data, and is not affiliated with
+          YouTube, Google, Spotify, Apple, or Discord.
         </p>
       </div>
       {lyrics && (
