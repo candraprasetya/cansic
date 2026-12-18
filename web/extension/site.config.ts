@@ -1,8 +1,8 @@
 /** The web player's production origin. */
-export const PRODUCTION_ORIGIN = 'https://bitchord.in';
+export const PRODUCTION_ORIGIN = 'https://cansic.vercel.app';
 
-/** The same site at its Cloudflare Pages address (the production branch's deploy). */
-const PAGES_ORIGIN = 'https://bitchord-8bw.pages.dev';
+/** Additional preview/pages origin if needed. */
+const PAGES_ORIGIN = 'https://cansic-11gygtsi6-riamakalas-projects.vercel.app';
 
 /** The Vite dev server (web/app/vite.config.ts pins the port). */
 const DEV_ORIGIN = 'http://localhost:5173';
