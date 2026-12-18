@@ -87,6 +87,22 @@ async function simpleRequestFetch(input: RequestInfo | URL, init?: RequestInit):
   }
   if (body != null) headers.set('Content-Type', 'text/plain;charset=UTF-8');
 
+  if (!getBridge() && (url.hostname === 'music.youtube.com' || url.hostname === 'www.youtube.com')) {
+    const hdrs: Record<string, string> = {};
+    headers.forEach((v, k) => (hdrs[k] = v));
+    const res = await fetch('/api/yt', {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: url.toString(), method, headers: hdrs, ...(typeof body === 'string' && { body }) }),
+      signal: init?.signal ?? request?.signal ?? null,
+    }).then((r) => r.json());
+    const payload = res.bodyEncoding === 'base64' ? decodeBase64(res.body) : res.body;
+    return new Response(res.status === 204 || res.status === 304 ? null : payload, {
+      status: res.status,
+      headers: res.headers,
+    });
+  }
+
   return fetch(url, {
     method,
     headers,

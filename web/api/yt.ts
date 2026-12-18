@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 const ALLOWED_PATTERNS = [
   /^https:\/\/(music|www)\.youtube\.com\/youtubei\/v1\//,
   /^https:\/\/www\.youtube\.com\/api\/jnn\//,
+  /^https:\/\/www\.youtube\.com\/(sw\.js_data|iframe_api)(\?|$)/,
 ];
 
 const STRIPPED_HEADERS = new Set([
