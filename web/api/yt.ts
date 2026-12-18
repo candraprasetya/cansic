@@ -78,7 +78,10 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     const upstream = await fetch(targetUrl, { method, headers, body });
     const responseHeaders: Record<string, string> = {};
     upstream.headers.forEach((value, key) => {
-      responseHeaders[key] = value;
+      const lower = key.toLowerCase();
+      if (lower !== 'content-encoding' && lower !== 'content-length' && lower !== 'transfer-encoding') {
+        responseHeaders[key] = value;
+      }
     });
 
     const contentType = upstream.headers.get('content-type') ?? '';
