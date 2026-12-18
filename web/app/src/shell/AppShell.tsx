@@ -47,23 +47,23 @@ export function AppShell() {
   if (mobile) {
     banner = (
       <Banner
-        title="BitChord is better in the app."
-        detail="Phone browsers can’t run the BitChord extension. The Android app has everything."
+        title="Cansic desktop unlocks full playback"
+        detail="Mobile browsers cannot run browser extensions. Open Cansic on a desktop browser to connect YouTube Music, Spotify, and Discord."
         action={
-          <a className={bannerButtonClass} href={config.androidAppUrl} target="_blank" rel="noreferrer">
-            Get the App
-          </a>
+          <PrefetchLink className={bannerButtonClass} to="/extension">
+            Learn More
+          </PrefetchLink>
         }
       />
     );
   } else if (extension.state === 'missing' && !bannerDismissed) {
     banner = (
       <Banner
-        title="Play YouTube Music with the BitChord extension."
-        detail="Playback, YouTube Music sign-in, Spotify and Discord need the extension. Addons and lyrics work without it."
+        title="Connect the Cansic browser extension"
+        detail="YouTube Music playback, Spotify playlists, and Discord presence run through the extension in your browser. Lyrics work without it."
         action={
           <PrefetchLink className={bannerButtonClass} to="/extension">
-            Get the Extension
+            Set Up Extension
           </PrefetchLink>
         }
         onDismiss={dismissBanner}

@@ -50,14 +50,11 @@ const LIBRARY: NavItem[] = (Object.keys(LIBRARY_ICONS) as (keyof typeof LIBRARY_
   Icon: LIBRARY_ICONS[section],
 }));
 
-// A sidebar row; NavLink sets aria-current on the page's own row.
 const item =
-  'group flex h-9 items-center gap-2 mb-0.5 p-1 rounded-nav type-body-reduced text-primary hover:bg-quinary aria-[current=page]:bg-nav-selected';
-// Apple's glyphs, drawn at 24px (their 24-unit box), which the user preferred to Apple's own 28px.
-const icon = 'inline-grid size-6 flex-none place-items-center text-primary group-aria-[current=page]:text-key';
+  'group flex h-9 items-center gap-2.5 mb-0.5 px-2.5 py-1 rounded-nav type-body-reduced text-primary transition-colors hover:bg-quinary aria-[current=page]:bg-nav-selected aria-[current=page]:font-medium';
+const icon = 'inline-grid size-5 flex-none place-items-center text-secondary transition-colors group-hover:text-primary group-aria-[current=page]:text-key';
 const navLabel = 'min-w-0 truncate';
-// "Library", "Playlists" (report §1: 12px/15px 600, secondary, padding 4px 8px).
-const sectionHeader = 'mt-4 px-2 py-1 type-callout-emphasized text-secondary';
+const sectionHeader = 'mt-5 px-2.5 py-1 type-callout-emphasized text-secondary';
 const list = 'flex flex-col';
 
 function NavList({ items, onNavigate }: { items: NavItem[]; onNavigate: () => void }) {
@@ -66,8 +63,13 @@ function NavList({ items, onNavigate }: { items: NavItem[]; onNavigate: () => vo
       {items.map(({ to, label, Icon }) => (
         <li key={to}>
           <PrefetchNavLink to={to} className={item} onClick={onNavigate}>
-            <Icon size={24} className={icon} />
+            <Icon size={20} className={icon} />
             <span className={navLabel}>{label}</span>
+            {to === '/search' && (
+              <kbd className="ml-auto rounded-[5px] border border-divider bg-quinary px-1.5 py-0.5 font-mono text-[10px] leading-none text-tertiary">
+                /
+              </kbd>
+            )}
           </PrefetchNavLink>
         </li>
       ))}
@@ -150,39 +152,43 @@ export function Sidebar() {
         data-open={drawerOpen}
         aria-label="Main"
       >
-        <div className="mt-2 ml-2 flex h-18 items-center px-5">
-          <PrefetchLink to="/home" className="inline-flex items-center gap-2 rounded-[6px]" aria-label="BitChord, Home" onClick={close}>
-            {/* White on dark, as Apple's own wordmark; it follows the label colour so it stays visible in light. */}
-            <LogoMark size={22} className="text-primary" />
-            <span className="type-[700_19px/24px] tracking-[-0.01em]">BitChord</span>
+        <div className="mt-2 flex h-16 items-center px-5">
+          <PrefetchLink to="/home" className="inline-flex items-center gap-2.5 rounded-[8px] focus-visible:outline-2" aria-label="Cansic, Home" onClick={close}>
+            <LogoMark size={24} className="text-key" />
+            <span className="type-[600_18px/22px] tracking-[-0.015em] text-primary">Cansic</span>
           </PrefetchLink>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto pr-3 pl-5 [scrollbar-width:none]">
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:none]">
           <NavList items={PRIMARY} onNavigate={close} />
           {signedIn && <LibraryNav onNavigate={close} />}
           {spotifySignedIn && <SpotifyNav onNavigate={close} />}
         </div>
-        <div className="flex flex-col gap-2 pt-3 pr-3 pb-5 pl-5">
+        <div className="flex flex-col gap-2 border-t border-divider px-3 pt-3 pb-4">
           <PrefetchNavLink to="/extension" className={item} onClick={close}>
-            {/* Chrome's own toolbar glyph for extensions (Material "extension"). */}
             <span className={icon}>
               <MdOutlineExtension size={18} />
             </span>
-            <span className={navLabel}>BitChord Extension</span>
+            <span className={navLabel}>Cansic Extension</span>
             {update.state === 'available' && (
-              <span className="ml-auto rounded-[10px] bg-key px-[7px] py-0.5 type-subhead-emphasized text-white" title={`Version ${update.latest.version} is available`}>
+              <span className="ml-auto rounded-[6px] bg-key-bg px-1.5 py-0.5 type-subhead-emphasized text-white" title={`Version ${update.latest.version} is available`}>
                 Update
               </span>
             )}
           </PrefetchNavLink>
           <AccountButton />
-          <div className="flex items-center justify-between">
-            <a className="inline-flex items-center gap-1 ps-1 type-callout text-primary hover:underline" href={config.androidAppUrl} target="_blank" rel="noreferrer">
-              <span>Get the Android app</span>
-              <ArrowUpRight size={14} strokeWidth={2} />
+          <div className="flex items-center justify-between pt-1">
+            <a
+              className="inline-flex items-center gap-1 px-2 type-footnote text-tertiary transition-colors hover:text-primary"
+              href="https://github.com/kushagrasinghx/BitChord"
+              target="_blank"
+              rel="noreferrer"
+              title="Cansic is open-source (GPLv3), inspired by BitChord"
+            >
+              <span>Inspired by BitChord</span>
+              <ArrowUpRight size={12} strokeWidth={1.8} />
             </a>
-            <PrefetchNavLink to="/settings" className="grid size-7 place-items-center rounded-nav text-secondary hover:bg-quinary hover:text-primary aria-[current=page]:bg-quinary aria-[current=page]:text-primary" aria-label="Settings" title="Settings" onClick={close}>
-              <Settings size={17} strokeWidth={1.9} />
+            <PrefetchNavLink to="/settings" className="grid size-7 place-items-center rounded-nav text-secondary transition-colors hover:bg-quinary hover:text-primary aria-[current=page]:bg-nav-selected aria-[current=page]:text-key" aria-label="Settings" title="Settings" onClick={close}>
+              <Settings size={16} strokeWidth={1.8} />
             </PrefetchNavLink>
           </div>
         </div>

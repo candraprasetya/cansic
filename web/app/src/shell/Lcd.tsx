@@ -107,8 +107,9 @@ export function Lcd() {
 
   if (!nowPlaying) {
     return (
-      <div className="grid h-full place-items-center text-tertiary">
-        <LogoMark size={26} />
+      <div className="flex h-full items-center justify-center gap-2 text-tertiary">
+        <LogoMark size={18} className="text-key opacity-80" />
+        <span className="truncate type-callout text-secondary">Pick a song or press / to search</span>
       </div>
     );
   }

@@ -8,16 +8,16 @@ export const stateStyles = {
   button: 'mt-3 inline-flex h-8 items-center rounded-pill bg-key-bg px-4 type-body-emphasized text-white',
 };
 
-/** In place of a YouTube page when the extension isn't installed (prompt §1): an invitation, not an error. */
+/** In place of a YouTube page when the extension isn't installed: an invitation, not an error. */
 export function NeedsExtension({ what = 'YouTube Music' }: { what?: string }) {
   return (
     <div className={stateStyles.state}>
-      <p className={stateStyles.title}>Browse {what} with the BitChord extension</p>
+      <p className={stateStyles.title}>Browse {what} with the Cansic extension</p>
       <p className={stateStyles.detail}>
-        The extension lets this page reach YouTube Music from your own browser. Addons and lyrics work without it.
+        The extension connects this page to {what} directly from your browser. Synced lyrics work without it.
       </p>
       <PrefetchLink to="/extension" className={stateStyles.button}>
-        Get the Extension
+        Set Up Extension
       </PrefetchLink>
     </div>
   );

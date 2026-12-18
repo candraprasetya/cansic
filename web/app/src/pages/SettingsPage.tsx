@@ -99,7 +99,7 @@ export default function SettingsPage() {
           <LinkRow
             to="/extension"
             icon={<Glyph Icon={MdOutlineExtension} color="#636366" />}
-            title="BitChord Extension"
+            title="Cansic Extension"
             value={present ? `v${extension.extension.info.version}` : 'Not installed'}
           />
         </section>
@@ -108,7 +108,7 @@ export default function SettingsPage() {
             label="Share Listening Activity to YouTube"
             detail={
               present && !extension.extension.info.capabilities.includes('yt.stats')
-                ? 'Update the BitChord extension to share: this version can’t send plays to YouTube.'
+                ? 'Update the Cansic extension to share: this version can’t send plays to YouTube.'
                 : 'Songs you play here go to your YouTube Music history and shape its recommendations.'
             }
             checked={shareHistory}
@@ -132,7 +132,7 @@ export default function SettingsPage() {
         <section className={settingsUi.group}>
           <LinkRow
             to="/settings/listen-together"
-            icon={<Glyph Icon={Users} color="#fa2d48" />}
+            icon={<Glyph Icon={Users} color="#d95326" />}
             title="Listen Together"
             value={party.code ? `In party ${party.code}` : 'Listen in sync with friends'}
           />
@@ -198,6 +198,24 @@ export default function SettingsPage() {
             {present ? <LyricSourcesAccess /> : <span className={settingsUi.value}>Needs the extension</span>}
           </div>
         </section>
+
+        <h2 className={settingsUi.sectionHeader}>About Cansic</h2>
+        <section className={settingsUi.group}>
+          <div className={settingsUi.integrationPlain}>
+            <span className={settingsUi.integrationName}>Inspired by BitChord</span>
+            <a
+              className="type-callout text-key hover:underline"
+              href="https://github.com/kushagrasinghx/BitChord"
+              target="_blank"
+              rel="noreferrer"
+            >
+              github.com/kushagrasinghx/BitChord
+            </a>
+          </div>
+        </section>
+        <p className={settingsUi.footer}>
+          Cansic is open-source software licensed under GPLv3, rebranded and redesigned from BitChord.
+        </p>
       </div>
       {lyrics && (
         <Suspense fallback={null}>
