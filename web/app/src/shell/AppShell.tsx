@@ -44,19 +44,20 @@ export function AppShell() {
   const fullScreen = useUi((s) => s.fullScreen);
 
   let banner = null;
-  if (mobile) {
+  if (mobile && !bannerDismissed) {
     banner = (
       <Banner
-        title="Cansic desktop unlocks full playback"
-        detail="Mobile browsers cannot run browser extensions. Open Cansic on a desktop browser to connect YouTube Music, Spotify, and Discord."
+        title="Mobile playback ready"
+        detail="YouTube Music search, playback, and lyrics work right here. Use a desktop browser if you want Spotify or Discord."
         action={
-          <PrefetchLink className={bannerButtonClass} to="/extension">
-            Learn More
+          <PrefetchLink className={bannerButtonClass} to="/settings">
+            Settings
           </PrefetchLink>
         }
+        onDismiss={dismissBanner}
       />
     );
-  } else if (extension.state === 'missing' && !bannerDismissed) {
+  } else if (!mobile && extension.state === 'missing' && !bannerDismissed) {
     banner = (
       <Banner
         title="Connect the Cansic browser extension"
