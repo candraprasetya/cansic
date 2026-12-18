@@ -91,7 +91,7 @@ async function simpleRequestFetch(input: RequestInfo | URL, init?: RequestInit):
     const hdrs: Record<string, string> = {};
     headers.forEach((v, k) => (hdrs[k] = v));
     const res = await fetch('/api/yt', {
-      method,
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url: url.toString(), method, headers: hdrs, ...(typeof body === 'string' && { body }) }),
       signal: init?.signal ?? request?.signal ?? null,
