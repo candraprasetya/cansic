@@ -1,22 +1,21 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1024" height="1024" rx="224" fill="#141416" />
-  <!-- Subtle inner hairline -->
-  <rect x="16" y="16" width="992" height="992" rx="208" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="8" />
-  <!-- Headset headband -->
+  <rect width="1024" height="1024" rx="224" fill="#0A0A0A" />
+  <rect x="16" y="16" width="992" height="992" rx="208" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="8" />
+  <!-- Headset headband in DeepSeek Cobalt Blue -->
   <path
     d="M224 520V480C224 320.942 352.942 192 512 192C671.058 192 800 320.942 800 480V520"
-    stroke="#F47B4E"
+    stroke="#4176E6"
     stroke-width="76"
     stroke-linecap="round"
   />
   <!-- Left earcup -->
-  <rect x="148" y="468" width="132" height="268" rx="66" fill="#F47B4E" />
+  <rect x="148" y="468" width="132" height="268" rx="66" fill="#4176E6" />
   <!-- Right earcup -->
-  <rect x="744" y="468" width="132" height="184" rx="66" fill="#F47B4E" />
-  <!-- Bold geometric C -->
+  <rect x="744" y="468" width="132" height="184" rx="66" fill="#4176E6" />
+  <!-- Bold geometric C in crisp white -->
   <path
     d="M648 408C612 372 564 352 512 352C405.961 352 320 437.961 320 544C320 650.039 405.961 736 512 736C568 736 618 713 653 676"
-    stroke="#F2F0EC"
+    stroke="#FFFFFF"
     stroke-width="88"
     stroke-linecap="round"
   />

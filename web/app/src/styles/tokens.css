@@ -10,29 +10,30 @@
  */
 
 :root {
-  /* ---- Type ------------------------------------------------------------ */
+  /* ---- Type (DeepSeek DESIGN.md: Montserrat 400 display + DM Sans 400/500 UI) ---- */
   --font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Montserrat', 'DM Sans', system-ui, sans-serif;
 
-  /* font: <weight> <size>/<line-height> (Cansic design.md — 400/500/600 weights, no heavy 700-900) */
-  --header-emphasized: 600 32px / 38px var(--font-family);
-  --large-title: 400 26px / 32px var(--font-family);
-  --large-title-emphasized: 600 26px / 32px var(--font-family);
-  --title-1-emphasized: 600 22px / 26px var(--font-family);
-  --title-2: 400 17px / 22px var(--font-family);
-  --title-2-emphasized: 600 17px / 22px var(--font-family);
+  /* font: <weight> <size>/<line-height> */
+  --header-emphasized: 400 34px / 42px var(--font-display);
+  --large-title: 400 26px / 34px var(--font-display);
+  --large-title-emphasized: 500 26px / 34px var(--font-display);
+  --title-1-emphasized: 500 22px / 28px var(--font-display);
+  --title-2: 400 18px / 24px var(--font-family);
+  --title-2-emphasized: 500 18px / 24px var(--font-family);
   --title-3: 400 15px / 20px var(--font-family);
-  --title-3-emphasized: 600 15px / 20px var(--font-family);
-  --body: 400 13px / 17px var(--font-family);
-  --body-emphasized: 500 13px / 17px var(--font-family);
-  --body-tall: 400 14px / 20px var(--font-family);
-  --headline: 600 13px / 16px var(--font-family);
+  --title-3-emphasized: 500 15px / 20px var(--font-family);
+  --body: 400 14px / 20px var(--font-family);
+  --body-emphasized: 500 14px / 20px var(--font-family);
+  --body-tall: 400 14px / 21px var(--font-family);
+  --headline: 500 13px / 18px var(--font-family);
   --body-reduced: 400 14px / 20px var(--font-family);
-  --callout: 400 12px / 16px var(--font-family);
-  --callout-medium: 500 12px / 16px var(--font-family);
-  --callout-emphasized: 600 12px / 16px var(--font-family);
-  --subhead-emphasized: 600 11px / 14px var(--font-family);
+  --callout: 400 12px / 18px var(--font-family);
+  --callout-medium: 500 12px / 18px var(--font-family);
+  --callout-emphasized: 500 12px / 18px var(--font-family);
+  --subhead-emphasized: 500 11px / 14px var(--font-family);
   --caption-2: 500 10px / 13px var(--font-family);
-  --footnote: 400 11px / 14px var(--font-family);
+  --footnote: 400 12px / 16px var(--font-family);
 
   /* ---- Layout ------------------------------------------------------------ */
   --web-navigation-width: 260px;
@@ -65,29 +66,29 @@
   --z-contextual-menus: 9951;
   --z-modal: 10001;
 
-  /* ---- Colour: light (Cansic Warm Studio Paper) ------------------------- */
+  /* ---- Colour: light (DeepSeek Light Canvas + Cobalt Blue) ------------- */
   color-scheme: light;
 
-  --pageBG: #f8f7f4;
-  --pageBG-rgb: 248, 247, 244;
+  --pageBG: #f9f8f8;
+  --pageBG-rgb: 249, 248, 248;
 
-  --systemPrimary: #171614;
-  --systemSecondary: #57534e;
-  --systemTertiary: #78716c;
-  --systemQuaternary: rgba(23, 22, 20, 0.1);
-  --systemQuinary: rgba(23, 22, 20, 0.05);
+  --systemPrimary: #1e232c;
+  --systemSecondary: #575757;
+  --systemTertiary: #81858c;
+  --systemQuaternary: rgba(30, 35, 44, 0.1);
+  --systemQuinary: rgba(30, 35, 44, 0.05);
 
-  --systemPrimary-onDark: #f2f0ec;
-  --systemSecondary-onDark: #a8a29e;
-  --systemTertiary-onDark: #78716c;
+  --systemPrimary-onDark: #ffffff;
+  --systemSecondary-onDark: #a3b1c6;
+  --systemTertiary-onDark: #858585;
 
-  --keyColor: #d95326;
-  --keyColor-rgb: 217, 83, 38;
-  --keyColor-rollover: #b8421b;
-  --keyColor-pressed: #9c3615;
-  --keyColorBG: #c8461b;
-  --selectionColor: #c8461b;
-  --keyColor-focus-color: rgba(var(--keyColor-rgb), 0.5);
+  --keyColor: #4176e6;
+  --keyColor-rgb: 65, 118, 230;
+  --keyColor-rollover: #3363cc;
+  --keyColor-pressed: #2852b3;
+  --keyColorBG: #4176e6;
+  --selectionColor: #4176e6;
+  --keyColor-focus-color: rgba(65, 118, 230, 0.45);
 
   --systemRed: #ff3b30;
   --systemGreen: #28cd41;
@@ -99,26 +100,26 @@
   --systemGray5: #e5e5ea;
   --systemGray6: #f2f2f7;
 
-  --labelDivider: rgba(23, 22, 20, 0.09);
-  --vibrantDivider: rgba(23, 22, 20, 0.14);
+  --labelDivider: #eae9e9;
+  --vibrantDivider: #c3ccd9;
 
-  --glassMaterialBackground: rgba(248, 247, 244, 0.88);
-  --glassMaterialShadowColor: rgba(23, 22, 20, 0.08);
-  --glassMaterialInnerStroke: #171614;
-  --glassMaterialInnerStrokeAlpha: 0.07;
-  --glassMaterialBackdropFilter: saturate(160%) blur(14px);
+  --glassMaterialBackground: rgba(235, 242, 249, 0.88);
+  --glassMaterialShadowColor: rgba(21, 36, 67, 0.08);
+  --glassMaterialInnerStroke: #c3ccd9;
+  --glassMaterialInnerStrokeAlpha: 0.45;
+  --glassMaterialBackdropFilter: saturate(160%) blur(12px);
 
-  --systemStandardThinMaterialSover: rgba(248, 247, 244, 0.65);
-  --systemStandardThickMaterialSover: rgba(248, 247, 244, 0.9);
-  --systemHeaderMaterialSover: rgba(248, 247, 244, 0.92);
+  --systemStandardThinMaterialSover: rgba(235, 242, 249, 0.7);
+  --systemStandardThickMaterialSover: rgba(235, 242, 249, 0.92);
+  --systemHeaderMaterialSover: rgba(249, 248, 248, 0.92);
 
-  --navSidebarSelectedState: rgba(217, 83, 38, 0.11);
-  --tracklistHoverColor: rgba(23, 22, 20, 0.05);
-  --shelfBG: rgba(23, 22, 20, 0.04);
+  --navSidebarSelectedState: #c0d0ee;
+  --tracklistHoverColor: rgba(65, 118, 230, 0.06);
+  --shelfBG: rgba(235, 242, 249, 0.55);
   --opaqueShelfBG: #ffffff;
-  --footerBg: #f2efe9;
-  --lockupHoverBGColor: rgba(23, 22, 20, 0.25);
-  --genericJoeColor: #efece6;
+  --footerBg: #f9f8f8;
+  --lockupHoverBGColor: rgba(21, 36, 67, 0.25);
+  --genericJoeColor: #e9eef7;
   --modalScrimColor: #00000073;
   --searchBarBorderColor: #00000026;
   --segmentedControlBG: #7676801f;
@@ -155,21 +156,21 @@
   :root {
     color-scheme: dark;
 
-    --pageBG: #121213;
-    --pageBG-rgb: 18, 18, 19;
+    --pageBG: #0a0a0a;
+    --pageBG-rgb: 10, 10, 10;
 
-    --systemPrimary: #f2f0ec;
-    --systemSecondary: #a8a29e;
-    --systemTertiary: #78716c;
-    --systemQuaternary: rgba(255, 255, 255, 0.1);
-    --systemQuinary: rgba(255, 255, 255, 0.05);
+    --systemPrimary: #ffffff;
+    --systemSecondary: #a3b1c6;
+    --systemTertiary: #858585;
+    --systemQuaternary: rgba(255, 255, 255, 0.12);
+    --systemQuinary: rgba(255, 255, 255, 0.06);
 
-    --keyColor: #f47b4e;
-    --keyColor-rgb: 244, 123, 78;
-    --keyColor-rollover: #ff8e64;
-    --keyColor-pressed: #e06538;
-    --keyColorBG: #d95326;
-    --selectionColor: #c8461b;
+    --keyColor: #5b8def;
+    --keyColor-rgb: 91, 141, 239;
+    --keyColor-rollover: #729ff5;
+    --keyColor-pressed: #4176e6;
+    --keyColorBG: #4176e6;
+    --selectionColor: #254163;
 
     --systemRed: #ff453a;
     --systemGreen: #32d74b;
@@ -181,24 +182,24 @@
     --systemGray5: #2c2c2e;
     --systemGray6: #1c1c1e;
 
-    --labelDivider: rgba(255, 255, 255, 0.09);
-    --vibrantDivider: rgba(255, 255, 255, 0.14);
+    --labelDivider: rgba(255, 255, 255, 0.08);
+    --vibrantDivider: rgba(255, 255, 255, 0.15);
 
-    --glassMaterialBackground: rgba(22, 22, 24, 0.88);
-    --glassMaterialShadowColor: rgba(0, 0, 0, 0.35);
+    --glassMaterialBackground: rgba(15, 15, 15, 0.9);
+    --glassMaterialShadowColor: rgba(0, 0, 0, 0.45);
     --glassMaterialInnerStroke: #ffffff;
-    --glassMaterialInnerStrokeAlpha: 0.09;
+    --glassMaterialInnerStrokeAlpha: 0.1;
 
-    --systemStandardThinMaterialSover: rgba(22, 22, 24, 0.65);
-    --systemStandardThickMaterialSover: rgba(22, 22, 24, 0.88);
-    --systemHeaderMaterialSover: rgba(18, 18, 19, 0.9);
+    --systemStandardThinMaterialSover: rgba(15, 15, 15, 0.72);
+    --systemStandardThickMaterialSover: rgba(15, 15, 15, 0.92);
+    --systemHeaderMaterialSover: rgba(10, 10, 10, 0.92);
 
-    --navSidebarSelectedState: rgba(244, 123, 78, 0.14);
-    --tracklistHoverColor: rgba(255, 255, 255, 0.06);
-    --shelfBG: rgba(255, 255, 255, 0.04);
-    --opaqueShelfBG: #1a1a1c;
-    --footerBg: #1a1a1c;
-    --genericJoeColor: #232326;
+    --navSidebarSelectedState: #1e293a;
+    --tracklistHoverColor: rgba(65, 118, 230, 0.09);
+    --shelfBG: #0f0f0f;
+    --opaqueShelfBG: #0f0f0f;
+    --footerBg: #0a0a0a;
+    --genericJoeColor: #1d1d1d;
     --searchBarBorderColor: #ffffff26;
     --segmentedControlBG: #7676803d;
     --segmentedControlSelectedBG: #636366;
