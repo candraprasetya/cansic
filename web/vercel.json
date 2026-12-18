@@ -1,8 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm --filter @bitchord/app build",
+  "outputDirectory": "app/dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|downloads/|favicon\\.svg).*)",
+      "source": "/((?!api/|assets/|downloads/|favicon\\.svg|manifest\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ]
