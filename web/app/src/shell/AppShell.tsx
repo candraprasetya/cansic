@@ -17,6 +17,7 @@ import { MobileTopBar } from './MobileTopBar';
 import { PlayerBar } from './PlayerBar';
 import { SidePanel } from './SidePanel';
 import { Sidebar } from './Sidebar';
+import { WelcomeModal } from './WelcomeModal';
 import { YoutubeIframeFallback } from './YoutubeIframeFallback';
 
 const mobile = isMobileBrowser();
@@ -93,6 +94,7 @@ export function AppShell() {
         <PlayerBar />
         <MobileDock />
         <YoutubeIframeFallback />
+        <WelcomeModal />
         <SidePanel />
       </div>
       {banner}
