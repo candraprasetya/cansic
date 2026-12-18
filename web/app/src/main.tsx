@@ -6,6 +6,12 @@ import { queryClient } from '@/lib/queryClient';
 import { routes } from '@/routes';
 import '@/styles/global.css';
 
+window.addEventListener('vite:preloadError', () => {
+  if (sessionStorage.getItem('cansic:chunk-reloaded')) return;
+  sessionStorage.setItem('cansic:chunk-reloaded', '1');
+  window.location.reload();
+});
+
 const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById('root')!).render(
