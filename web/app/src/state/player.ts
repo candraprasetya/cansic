@@ -688,6 +688,7 @@ async function startAt(at: number, { startSec = 0, auto = false, autoplay = true
     if (!autoplay) usePlayer.setState({ status: 'paused' });
     afterTrackStarted();
     syncAutomix();
+    void import('@/playback/karaoke').then((m) => m.applyKaraokeToAudio(m.useKaraoke.getState().enabled, m.useKaraoke.getState().semitones));
   } catch (error) {
     if (token !== loadToken || (error instanceof Error && error.name === 'SupersededError')) return;
     const message = error instanceof Error ? error.message : String(error);

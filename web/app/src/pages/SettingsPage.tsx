@@ -14,6 +14,7 @@ import { AUTOMIX_BARS } from '@/playback/automix/choices';
 import { CROSSFADE_CHOICES, usePlayer } from '@/state/player';
 import { useUi, type ThemePreference } from '@/state/ui';
 import { setVideoQuality, useVideo, type VideoQuality } from '@/state/video';
+import { MAX_PITCH, MIN_PITCH, pitchLabel, useKaraoke } from '@/playback/karaoke';
 import { AppleMusicIntegration, AppleMusicToggles, CanvasToggle, DiscordIntegration, LyricSourcesAccess, SpotifyIntegration, Toggle } from './IntegrationSettings';
 import { settingsUi } from './settingsStyles';
 
@@ -71,6 +72,11 @@ export default function SettingsPage() {
   const theme = useUi((s) => s.theme);
   const setTheme = useUi((s) => s.setTheme);
   const videoQuality = useVideo((s) => s.quality);
+  const karaokeEnabled = useKaraoke((s) => s.enabled);
+  const setKaraokeEnabled = useKaraoke((s) => s.setEnabled);
+  const pitchSemitones = useKaraoke((s) => s.semitones);
+  const setPitchSemitones = useKaraoke((s) => s.setSemitones);
+  const resetPitch = useKaraoke((s) => s.resetPitch);
   const [confirmReset, setConfirmReset] = useState(false);
   const [lyrics, setLyrics] = useState(false);
   const present = extension.state === 'present';
@@ -189,6 +195,50 @@ export default function SettingsPage() {
             them. Songs it can’t read in time play to the end and crossfade. Based on AutoMix by David Finnegan (AGPL-3.0).
           </p>
         )}
+
+        <h2 className={settingsUi.sectionHeader}>Karaoke & Pitch (Tangga Nada)</h2>
+        <section className={settingsUi.group}>
+          <Toggle
+            label="Karaoke Mode (Vocal Remover)"
+            detail="Reduces center-panned vocals using real-time Mid/Side cancellation while keeping bass intact."
+            checked={karaokeEnabled}
+            onChange={setKaraokeEnabled}
+          />
+          <div className={settingsUi.controlRow}>
+            <span>Pitch / Key Shift</span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={pitchSemitones <= MIN_PITCH}
+                onClick={() => setPitchSemitones(pitchSemitones - 1)}
+                aria-label="Lower pitch by 1 semitone"
+                className="grid size-7 place-items-center rounded-[8px] border border-divider text-primary transition-colors hover:bg-quinary disabled:opacity-35"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                onClick={resetPitch}
+                title="Reset pitch to original key"
+                className="min-w-[84px] rounded-[8px] bg-quinary px-2.5 py-1 text-center font-mono text-[12px] text-primary tabular-nums hover:bg-quaternary"
+              >
+                {pitchLabel(pitchSemitones)}
+              </button>
+              <button
+                type="button"
+                disabled={pitchSemitones >= MAX_PITCH}
+                onClick={() => setPitchSemitones(pitchSemitones + 1)}
+                aria-label="Raise pitch by 1 semitone"
+                className="grid size-7 place-items-center rounded-[8px] border border-divider text-primary transition-colors hover:bg-quinary disabled:opacity-35"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </section>
+        <p className={settingsUi.footer}>
+          Best experienced with direct audio playback (desktop extension). Pitch shift adjusts key from −6 to +6 semitones.
+        </p>
 
         <h2 className={settingsUi.sectionHeader}>Lyrics</h2>
         <section className={settingsUi.group}>

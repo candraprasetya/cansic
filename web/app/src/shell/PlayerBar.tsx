@@ -1,4 +1,6 @@
+import { Mic2 } from 'lucide-react';
 import { useState } from 'react';
+import { useKaraoke } from '@/playback/karaoke';
 import {
   BackwardIcon,
   ForwardIcon,
@@ -42,6 +44,8 @@ export function PlayerBar() {
   const shuffle = usePlayer((s) => s.shuffle);
   const repeat = usePlayer((s) => s.repeat);
   const { togglePlay, next, previous, toggleShuffle, cycleRepeat } = usePlayer.getState();
+  const karaokeEnabled = useKaraoke((s) => s.enabled);
+  const toggleKaraoke = useKaraoke((s) => s.toggle);
   const [volumeOpen, setVolumeOpen] = useState(false);
 
   return (
@@ -94,6 +98,16 @@ export function PlayerBar() {
         >
           <FavoriteButton videoId={videoId} className={fading} />
           {track && <TrackMenu track={track} className={fading} placement="above-end" />}
+          {/* Karaoke vocal remover quick toggle */}
+          <button
+            className={fading}
+            aria-label="Karaoke mode"
+            title={karaokeEnabled ? 'Karaoke Mode: On' : 'Karaoke Mode: Off'}
+            aria-pressed={karaokeEnabled}
+            onClick={toggleKaraoke}
+          >
+            <Mic2 size={17} strokeWidth={1.9} />
+          </button>
           {/* Always here: the panel itself says whether this track has lyrics, and from where. */}
           <button className={fading} aria-label="Lyrics" aria-pressed={sidePanel === 'lyrics'} onClick={() => toggleSidePanel('lyrics')}>
             {sidePanel === 'lyrics' ? <LyricsActiveIcon size={18} /> : <LyricsIcon size={18} />}
