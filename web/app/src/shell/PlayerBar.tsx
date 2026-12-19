@@ -1,6 +1,6 @@
 import { Mic2 } from 'lucide-react';
 import { useState } from 'react';
-import { useKaraoke } from '@/playback/karaoke';
+import { useKaraoke, MAX_PITCH, MIN_PITCH, pitchLabel } from '@/playback/karaoke';
 import {
   BackwardIcon,
   ForwardIcon,
@@ -46,6 +46,10 @@ export function PlayerBar() {
   const { togglePlay, next, previous, toggleShuffle, cycleRepeat } = usePlayer.getState();
   const karaokeEnabled = useKaraoke((s) => s.enabled);
   const toggleKaraoke = useKaraoke((s) => s.toggle);
+  const semitones = useKaraoke((s) => s.semitones);
+  const setSemitones = useKaraoke((s) => s.setSemitones);
+  const resetPitch = useKaraoke((s) => s.resetPitch);
+  const [karaokeOpen, setKaraokeOpen] = useState(false);
   const [volumeOpen, setVolumeOpen] = useState(false);
 
   return (
@@ -98,16 +102,69 @@ export function PlayerBar() {
         >
           <FavoriteButton videoId={videoId} className={fading} />
           {track && <TrackMenu track={track} className={fading} placement="above-end" />}
-          {/* Karaoke vocal remover quick toggle */}
-          <button
-            className={fading}
-            aria-label="Karaoke mode"
-            title={karaokeEnabled ? 'Karaoke Mode: On' : 'Karaoke Mode: Off'}
-            aria-pressed={karaokeEnabled}
-            onClick={toggleKaraoke}
-          >
-            <Mic2 size={17} strokeWidth={1.9} />
-          </button>
+          {/* Karaoke & Pitch / Transpose popover */}
+          <div className="relative">
+            <button
+              className={fading}
+              aria-label="Karaoke & Pitch"
+              title="Karaoke & Pitch (Transpose)"
+              aria-pressed={karaokeEnabled || semitones !== 0}
+              onClick={() => setKaraokeOpen((v) => !v)}
+            >
+              <Mic2 size={17} strokeWidth={1.9} />
+            </button>
+            {karaokeOpen && (
+              <div
+                className="liquid-glass liquid-rise absolute right-0 bottom-10 z-(--z-contextual-menus) flex w-[220px] flex-col gap-3 rounded-[16px] p-3 text-left"
+                role="dialog"
+                aria-label="Karaoke and Pitch controls"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[12px] font-medium text-primary">Karaoke Mode</span>
+                  <button
+                    type="button"
+                    onClick={toggleKaraoke}
+                    className={`rounded-pill px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                      karaokeEnabled ? 'bg-key-bg text-white' : 'bg-quinary text-secondary hover:text-primary'
+                    }`}
+                  >
+                    {karaokeEnabled ? 'On' : 'Off'}
+                  </button>
+                </div>
+                <div className="flex flex-col gap-1.5 border-t border-divider pt-2.5">
+                  <span className="text-[12px] font-medium text-primary">Pitch / Transpose</span>
+                  <div className="flex items-center justify-between gap-1.5">
+                    <button
+                      type="button"
+                      disabled={semitones <= MIN_PITCH}
+                      onClick={() => setSemitones(semitones - 1)}
+                      aria-label="Lower pitch"
+                      className="grid size-7 place-items-center rounded-[8px] border border-divider text-primary hover:bg-quinary disabled:opacity-35"
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      onClick={resetPitch}
+                      className="flex-1 rounded-[8px] bg-quinary py-1 text-center font-mono text-[11px] text-primary tabular-nums hover:bg-quaternary"
+                      title="Reset to original key"
+                    >
+                      {pitchLabel(semitones)}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={semitones >= MAX_PITCH}
+                      onClick={() => setSemitones(semitones + 1)}
+                      aria-label="Raise pitch"
+                      className="grid size-7 place-items-center rounded-[8px] border border-divider text-primary hover:bg-quinary disabled:opacity-35"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
           {/* Always here: the panel itself says whether this track has lyrics, and from where. */}
           <button className={fading} aria-label="Lyrics" aria-pressed={sidePanel === 'lyrics'} onClick={() => toggleSidePanel('lyrics')}>
             {sidePanel === 'lyrics' ? <LyricsActiveIcon size={18} /> : <LyricsIcon size={18} />}
