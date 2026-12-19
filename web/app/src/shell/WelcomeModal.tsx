@@ -48,7 +48,7 @@ export function WelcomeModal() {
         <button
           type="button"
           onClick={accept}
-          className="liquid-press mt-5 flex h-11 w-full items-center justify-center rounded-full bg-key-bg text-[15px] font-medium text-white hover:opacity-95"
+          className="liquid-press mt-5 flex h-11 w-full items-center justify-center rounded-pill bg-key-bg text-[15px] font-medium text-white hover:opacity-95"
         >
           Continue to Cansic
         </button>

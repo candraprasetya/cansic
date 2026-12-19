@@ -134,21 +134,21 @@ function DeepSeekHero() {
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <PrefetchLink
             to="/library/recent"
-            className="deepseek-glass-pill inline-flex h-11 items-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors"
+            className="deepseek-glass-pill inline-flex h-11 items-center gap-2 rounded-pill px-5 text-[15px] font-medium transition-colors"
           >
             <Library size={16} />
             <span>Library</span>
           </PrefetchLink>
           <PrefetchLink
             to="/extension"
-            className="deepseek-glass-pill inline-flex h-11 items-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors"
+            className="deepseek-glass-pill inline-flex h-11 items-center gap-2 rounded-pill px-5 text-[15px] font-medium transition-colors"
           >
             <Puzzle size={16} />
             <span>{extReady ? 'Extension Ready' : 'Set Up Extension'}</span>
           </PrefetchLink>
           <PrefetchLink
             to="/settings"
-            className="deepseek-glass-pill inline-flex h-11 items-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors"
+            className="deepseek-glass-pill inline-flex h-11 items-center gap-2 rounded-pill px-5 text-[15px] font-medium transition-colors"
           >
             <Settings size={16} />
             <span>Settings</span>

@@ -51,7 +51,7 @@ export function YoutubeIframeFallback() {
           type="button"
           onClick={() => setShowVideo(true)}
           aria-label="Show video"
-          className="liquid-glass liquid-press inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] font-medium text-secondary hover:text-primary"
+          className="liquid-glass liquid-press inline-flex h-8 items-center gap-1.5 rounded-pill px-3 text-[11px] font-medium text-secondary hover:text-primary"
         >
           <Video size={13} className="text-key" />
           <span>Video</span>
