@@ -47,7 +47,8 @@ function ensureGraph(audio: HTMLAudioElement): KaraokeNodes | null {
     dryGain.connect(ctx.destination);
 
     // Wet path: Mid/Side cancellation (L - R) removes center-panned vocals,
-    // plus a 140 Hz lowpass bypass so bass and kick drums stay full.
+    // plus a tight 110 Hz lowpass bypass for kick/bass and vocal-presence
+    // notch dips to attenuate residual reverb/double-tracked vocals.
     const wetGain = ctx.createGain();
     wetGain.gain.value = 0;
 
@@ -55,19 +56,33 @@ function ensureGraph(audio: HTMLAudioElement): KaraokeNodes | null {
     const invertR = ctx.createGain();
     invertR.gain.value = -1;
     const midSideSum = ctx.createGain();
-    midSideSum.gain.value = 0.85;
+    midSideSum.gain.value = 1.0;
+
+    const vocalDip1 = ctx.createBiquadFilter();
+    vocalDip1.type = 'peaking';
+    vocalDip1.frequency.value = 1200;
+    vocalDip1.Q.value = 1.2;
+    vocalDip1.gain.value = -8;
+
+    const vocalDip2 = ctx.createBiquadFilter();
+    vocalDip2.type = 'peaking';
+    vocalDip2.frequency.value = 2800;
+    vocalDip2.Q.value = 1.4;
+    vocalDip2.gain.value = -6;
 
     source.connect(splitter);
     splitter.connect(midSideSum, 0);
     splitter.connect(invertR, 1);
     invertR.connect(midSideSum);
-    midSideSum.connect(wetGain);
+    midSideSum.connect(vocalDip1);
+    vocalDip1.connect(vocalDip2);
+    vocalDip2.connect(wetGain);
 
     const bassKeep = ctx.createBiquadFilter();
     bassKeep.type = 'lowpass';
-    bassKeep.frequency.value = 140;
+    bassKeep.frequency.value = 110;
     const bassGain = ctx.createGain();
-    bassGain.gain.value = 0.85;
+    bassGain.gain.value = 0.9;
     source.connect(bassKeep);
     bassKeep.connect(bassGain);
     bassGain.connect(wetGain);
