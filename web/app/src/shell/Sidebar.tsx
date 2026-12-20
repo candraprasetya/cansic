@@ -1,4 +1,4 @@
-import { ArrowUpRight, ListMusic, Settings } from 'lucide-react';
+import { ListMusic, Settings } from 'lucide-react';
 import { MdOutlineExtension } from 'react-icons/md';
 import { PrefetchLink, PrefetchNavLink } from '@/components/PrefetchLink';
 import { LogoMark } from '@/components/icons/LogoMark';
@@ -176,21 +176,12 @@ export function Sidebar() {
             )}
           </PrefetchNavLink>
           <AccountButton />
-          <div className="flex items-center justify-between pt-1">
-            <a
-              className="inline-flex items-center gap-1 px-2 type-footnote text-tertiary transition-colors hover:text-primary"
-              href="https://github.com/kushagrasinghx/BitChord"
-              target="_blank"
-              rel="noreferrer"
-              title="Cansic is open-source (GPLv3), inspired by BitChord"
-            >
-              <span>Inspired by BitChord</span>
-              <ArrowUpRight size={12} strokeWidth={1.8} />
-            </a>
-            <PrefetchNavLink to="/settings" className="grid size-7 place-items-center rounded-nav text-secondary transition-colors hover:bg-quinary hover:text-primary aria-[current=page]:bg-nav-selected aria-[current=page]:text-key" aria-label="Settings" title="Settings" onClick={close}>
-              <Settings size={16} strokeWidth={1.8} />
-            </PrefetchNavLink>
-          </div>
+          <PrefetchNavLink to="/settings" className={item} onClick={close}>
+            <span className={icon}>
+              <Settings size={18} strokeWidth={1.8} />
+            </span>
+            <span className={navLabel}>Settings</span>
+          </PrefetchNavLink>
         </div>
       </nav>
       {drawerOpen && <div className="absolute inset-0 z-[calc(var(--z-web-chrome)-1)] hidden bg-scrim max-sm:block" onClick={close} aria-hidden="true" />}
